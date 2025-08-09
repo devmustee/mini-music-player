@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Simple Music Player</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="player" role="region" aria-label="Simple music player">
+    <div class="album">
+      <img id="art" alt="Album art" src="data:image/svg+xml;utf8,
+        <svg xmlns='http://www.w3.org/2000/svg' width='800' height='800'>
+          <defs>
+            <linearGradient id='g' x1='0' x2='1'>
+              <stop offset='0' stop-color='%237c3aed'/>
+              <stop offset='1' stop-color='%2306b6d4'/>
+            </linearGradient>
+          </defs>
+          <rect width='100%' height='100%' fill='url(%23g)' />
+          <g fill='rgba(255,255,255,0.18)' font-family='Arial' font-size='64' text-anchor='middle'>
+            <text x='50%' y='48%' fill='white' font-weight='700'>SAMPLE</text>
+            <text x='50%' y='62%' fill='white' opacity='0.85' font-size='40'>ALBUM</text>
+          </g>
+        </svg>"/>
+    </div>
+
+    <div class="meta">
+      <div class="info">
+        <div id="title" class="title">No track loaded</div>
+        <div id="artist" class="artist">—</div>
+      </div>
+
+      <div class="controls" aria-label="Playback controls">
+        <button id="back" class="icon-btn" aria-label="Skip backward 10 seconds" title="Back 10s">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 18l-6-6 6-6v12zm8 0l-6-6 6-6v12z"/></svg>
+        </button>
+        <button id="play" class="big-btn" aria-label="Play" title="Play / Pause">
+          <svg viewBox="0 0 24 24" id="playIcon"><path d="M8 5v14l11-7z"/></svg>
+        </button>
+        <button id="forward" class="icon-btn" aria-label="Skip forward 10 seconds" title="Forward 10s">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 18V6l6 6-6 6zm8 0V6l6 6-6 6z"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="progress-wrap">
+      <div id="progress" class="progress" aria-label="Seek bar" role="slider" tabindex="0" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+        <div class="bar" id="bar"></div>
+      </div>
+      <div class="time">
+        <div id="current">0:00</div>
+        <div id="duration">0:00</div>
+      </div>
+    </div>
+
+    <div class="file-row">
+      <label class="btn" for="file">Choose file…</label>
+      <input id="file" type="file" accept="audio/*" />
+      <button id="demo" class="btn">Load demo track</button>
+      <button id="reset" class="btn">Reset</button>
+    </div>
+
+    <div class="small">Tip: you can click the progress bar to seek. You can also drop an audio file onto the album art.</div>
+
+    <audio id="audio"></audio>
+  </div>
+
+<script src="script.js"></script>
+</body>
+</html>

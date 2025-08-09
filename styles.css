@@ -1,0 +1,166 @@
+:root{
+    --bg:#0f1724;
+    --accent:#7c3aed;
+    --muted:#94a3b8;
+    --glass: rgba(255,255,255,0.04);
+  }
+  
+  *{box-sizing:border-box}
+  body{
+    margin:0;
+    min-height:100vh;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-family:system-ui,-apple-system,Segoe UI,Roboto,"Helvetica Neue",Arial;
+    background:
+      radial-gradient(1000px 600px at 10% 10%, rgba(124,58,237,0.08), transparent 6%),
+      radial-gradient(800px 600px at 90% 90%, rgba(14,165,233,0.03), transparent 6%),
+      var(--bg);
+    color:#e6eef8;
+    padding:24px;
+  }
+  
+  .player{
+    width: 360px;
+    background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+    border-radius:14px;
+    padding:18px;
+    box-shadow: 0 10px 30px rgba(2,6,23,0.6);
+    border: 1px solid rgba(255,255,255,0.03);
+  }
+  
+  .album{
+    width:100%;
+    aspect-ratio:1/1;
+    border-radius:10px;
+    overflow:hidden;
+    background: linear-gradient(135deg,#1f2937,#111827);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    margin-bottom:14px;
+  }
+  .album img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    display:block;
+  }
+  
+  .meta{
+    display:flex;
+    gap:12px;
+    align-items:center;
+    margin-bottom:12px;
+  }
+  .controls{
+    display:flex;
+    align-items:center;
+    gap:10px;
+  }
+  .info{
+    flex:1;
+  }
+  .title{
+    font-weight:600;
+    font-size:16px;
+    margin-bottom:4px;
+  }
+  .artist{
+    font-size:13px;
+    color:var(--muted);
+  }
+  
+  .big-btn{
+    width:56px;height:56px;border-radius:999px;border:none;
+    display:inline-grid;place-items:center;
+    background:linear-gradient(180deg, rgba(255,255,255,0.03), rgba(255,255,255,0.01));
+    color:white;
+    cursor:pointer;
+    box-shadow: 0 6px 16px rgba(2,6,23,0.5);
+    transition:transform .16s ease, box-shadow .16s ease, filter .2s ease;
+  }
+  .big-btn:hover{filter:brightness(1.1); box-shadow: 0 8px 20px rgba(2,6,23,0.6)}
+  .big-btn:active{transform:scale(.98)}
+  .big-btn svg{width:24px;height:24px}
+
+  .icon-btn{
+    width:40px;height:40px;border-radius:999px;border:none;
+    display:inline-grid;place-items:center;
+    background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+    color:white;cursor:pointer;
+    box-shadow: 0 4px 12px rgba(2,6,23,0.45);
+    transition:transform .16s ease, box-shadow .16s ease, filter .2s ease;
+  }
+  .icon-btn:hover{filter:brightness(1.08); box-shadow: 0 6px 16px rgba(2,6,23,0.5)}
+  .icon-btn:active{transform:scale(.98)}
+  .icon-btn svg{width:20px;height:20px}
+  
+  .progress-wrap{margin-top:12px;}
+  .progress{
+    height:8px;
+    background:var(--glass);
+    border-radius:999px;
+    overflow:hidden;
+    position:relative;
+    cursor:pointer;
+  }
+  .bar{
+    position:absolute;
+    left:0;top:0;bottom:0;
+    width:0%;
+    border-radius:999px;
+    background: linear-gradient(90deg, var(--accent), #06b6d4);
+    transition: width .15s linear;
+  }
+  
+  .time{
+    display:flex;
+    justify-content:space-between;
+    font-size:12px;
+    color:var(--muted);
+    margin-top:6px;
+  }
+  
+  .file-row{
+    display:flex;
+    gap:8px;
+    margin-top:12px;
+    align-items:center;
+  }
+  .file-row input[type="file"]{display:none}
+  .btn{
+    background:transparent;
+    border:1px solid rgba(255,255,255,0.06);
+    color:var(--muted);
+    padding:8px 10px;border-radius:8px;
+    cursor:pointer;
+    font-size:13px;
+  }
+  
+  .small{
+    font-size:12px;color:var(--muted);
+    text-align:center;margin-top:10px;
+  }
+
+  /* Play/Pause animations */
+  @keyframes pulsePlay {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.015); }
+    100% { transform: scale(1); }
+  }
+  .album.playing{
+    animation: pulsePlay 1.2s ease-in-out infinite;
+    box-shadow: 0 10px 28px rgba(124,58,237,0.25);
+  }
+  .album.paused{
+    animation: none;
+    transition: transform .25s ease;
+    transform: scale(0.995);
+  }
+  
+  @media (max-width:380px){
+    .player{width:100%}
+  }
+  
